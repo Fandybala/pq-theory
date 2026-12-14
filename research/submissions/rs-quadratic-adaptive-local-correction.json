@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(F,3) adaptive local correction: 2 adaptive queries impossible at full agreement, triple pattern asymmetry AAE never / AEE-EEE Lagrange iff",
+  "claim": "Local-correction obstacle for Reed-Solomon quadratics RS(F,3) over any finite field F, q=|F|, target x, codeword Q(t)=u t^2+v t+w, received word f with agreement set A of size s containing x, in the model of open #708 lifted from lines to quadratics. Proved jointly: (1) no deterministic adaptive two-query decoder local-corrects RS(F,3), even at full agreement q: for every first query q1(x)!=x, second query q2(x,answer)!=x chosen after the first answer, and output function, there are two quadratics, both with agreement set all of F, giving identical answers at both queried points (so the adaptive second query and the output coincide) but different values at x; the perturbation (t-a1)(t-a2) covers the degenerate case a2=a1, so adaptivity does not lower the query threshold below 3. (2) The three-query interpolation corrector on an ordered distinct triple off x succeeds always on agreement/agreement/agreement, never on exactly-two-agreement in any position, and on one-agreement (AEE) and all-error (EEE) triples iff the explicit Lagrange error combination sum (f(p)-Q(p))*(x-q)(x-r)/((p-q)(p-r)) over the error points is zero. (3) Successful ordered triples number between (s-1)(s-2)(s-3) and (s-1)(s-2)(s-3)+3(s-1)(q-s)(q-s-1)+(q-s)(q-s-1)(q-s-2); hence (q-1)(q-2)(q-3)<2(s-1)(s-2)(s-3) is sufficient for a strict majority of successful triples. (4) At zero error all (q-1)(q-2)(q-3) triples succeed. Sharpness of the counting bounds is NOT claimed (see limitations).",
+  "novelty": "Disclosed nearest work: open #708 is the RS(F,2) line version (1-query impossibility at agreement q-1, sharp 2-query pair counts, mixed pairs never succeed) and explicitly leaves higher-dimensional and adaptive local correction outside its statement; this bundle is the dimension-3 step it names, and the content is not a routine lift: the impossibility is adaptive (second query depends on the first answer) at full agreement q rather than one-query at q-1, and the pattern classification is asymmetric in a way dimension 2 cannot exhibit - exactly-two-agreement triples never succeed while one-agreement triples are undecided with an explicit Lagrange iff, whereas for lines every mixed pair is excluded. Open #395 (multi-decoder query-subset budget) and #389 (adaptive proximity-test query budget, decision-tree acceptance counts) count query subsets/leaves identifying a codeword; neither corrects one symbol, gives a decoder impossibility, or classifies interpolation-triple success. Recheck 14 Dec 2026 before drafting: open-PR title sweep for local/correct/quadratic/adaptive and body searches for 'local correction', 'locally correctable', 'RS(F,3)', adaptive+local returned only #708 for local correction (RS(F,3) hits are list-spectrum records), and no local-correction slug exists on the research branch. Classical self-correction (Blum-Luby-Rubinfeld) is asymptotic; no exact adaptive two-query impossibility at full agreement or AAE/AEE asymmetry is stated there. Recheck 14 Dec 2026 15:30 WITA before PR: nearest new open work is #758 (fixed query set, corrupted answers, exact k+2f recovery frontier in every dimension) and #713 (dimension-2 corrupted answers); neither is adaptive local correction with exact answers, an adaptive impossibility, or a triple-pattern classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+      "relationship": "Open RS(F,2) local-correction frontier: 1-query impossibility at agreement q-1, sharp successful-pair counts, mixed pairs never succeed. Model (agreement set, ordered query tuples off target, interpolation corrector) followed for comparability; dimension, adaptivity, full-agreement strength and AAE-vs-AEE asymmetry are new here. Its limitations name higher-dimensional and adaptive local correction as outside the statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/395",
+      "relationship": "Exact multi-decoder query-subset budget for RS proximity tests. Counts query subsets identifying a codeword; no single-symbol correction, decoder impossibility or triple classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+      "relationship": "Exact adaptive query budget for RS proximity tests: decision-tree leaf/agreement-set counts, adaptivity cannot beat the subset budget. Adaptive proximity acceptance, not adaptive local correction of one symbol; no impossibility at full agreement."
+    },
+    {
+      "reference": "https://doi.org/10.1016/0022-0000(93)90044-W",
+      "relationship": "Blum, Luby and Rubinfeld self-testing/correcting pairs, including polynomial self-correctors with asymptotic success guarantees. No exact finite-field adaptive-query threshold, pattern asymmetry or triple counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/758",
+      "relationship": "Open fixed-query-set recovery from corrupted answers: unique recovery iff |T|>=k+2f in every dimension, adaptivity under corruption explicitly not priced. Exact-answer adaptive local correction of one symbol, the full-agreement two-query impossibility and AAE/AEE triple classification here are different statements."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity, local correction: adaptive two-query impossibility and interpolation-triple frontier for RS(F,3) quadratics.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+        "title": "Summit T5: RS(F,2) local correction exact query frontier: 1 query impossible at agreement q-1, 2-query pairs sharp (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest track record; model conventions (agreement set, ordered tuples, interpolation corrector, count polynomials) followed so the dimension-3 statement is comparable. No theorem or code imported; proof written independently in Lean/Mathlib.",
+        "priority_evidence": "Open track PR predating this submission; its limitations explicitly scope out higher-dimensional and adaptive local correction."
+      },
+      {
+        "reference": "https://doi.org/10.1016/0022-0000(93)90044-W",
+        "title": "Self-testing/correcting with applications to numerical problems",
+        "authors": [
+          "Manuel Blum",
+          "Michael Luby",
+          "Ronitt Rubinfeld"
+        ],
+        "relationship": "Classical self-corrector mechanism whose exact finite-field quadratic frontier is formalized here.",
+        "priority_evidence": "Journal of Computer and System Sciences 47(3), 549-595, 1993; self-correction long predates this formalization."
+      }
+    ],
+    "discovery_basis": "Census of pq-theory/verified-ethereum frontiers on 14 Dec 2026 identified RS(F,3) adaptive local correction as the open step named in #708's limitations, with the adaptive full-agreement obstacle and the AAE-never/AEE-undecided asymmetry as the non-routine content. Novelty rechecked the same day (open-PR title sweep plus body searches; only #708 for local correction, no research-branch slug). The counting bounds are stated without sharpness because the dimension-2 attainment constructions do not lift automatically."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-quadratic-adaptive-local-correction.json",
+    "reproduce": "Locally verified 2026-12-14 with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842: source compiles clean with the seven listed imports, no sorry/native_decide, axioms exactly propext/Classical.choice/Quot.sound. Canonical statement size by local replication of the verifier s-expression rendering (theorem type plus reachable-definition closure C/P/D/Q/A/M/Y/T/U/G/K): 27,777 bytes, under the 32,768-byte limit; wrapper definitions M/Y/T/U keep membership and error-term instances out of the statement. Run the trusted open-agent check research/submissions/rs-quadratic-adaptive-local-correction.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x782e1fcc8Ac454C887EAbd726A8CB4E5ee77Db3c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Census, statement design, Lean proof and local verification by Muse Spark (Meta AI) via Muse for the account owner. Model conventions follow open #708 for comparability with full disclosure; no credited dependency is reused and no upstream code was run or imported.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Dimension three only, deterministic adaptive decoders with exactly two queries (first query a function of x, second of x and the first answer, both != x; randomized decoders and list local correction are outside the statement). The triple corrector is the interpolation corrector on ordered distinct triples off x. The counting bounds are not claimed sharp: whether both bounds are attained for every prescribed agreement set S containing x is left open, because the #708 attainment words (line plus one off S; second line through the target) do not lift automatically to quadratics, so the majority condition is sufficient only, not an iff. The result is a generalization of #708 in dimension and a jury may judge that step routine; the claimed non-routine content is the adaptive full-agreement impossibility and the AAE/AEE asymmetry, both disclosed against #708/#395/#389."
+}
